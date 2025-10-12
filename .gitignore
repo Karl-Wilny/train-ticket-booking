@@ -1,0 +1,13 @@
+# Node / React
+node_modules/
+build/
+
+# PHP
+vendor/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
