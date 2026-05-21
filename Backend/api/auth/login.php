@@ -3,10 +3,17 @@ ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 header("Content-Type: application/json");
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Headers: Content-Type");
 
-// Connexion à la BDD
+// 🔥 Ajoute CORS
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
+
 include_once "../../config/db.php";
 
 $data = json_decode(file_get_contents("php://input"), true);
@@ -20,7 +27,6 @@ if (!$email || !$password) {
 }
 
 try {
-    // Vérifier si l'utilisateur existe
     $stmt = $pdo->prepare("SELECT id, username, email, password FROM users WHERE email = :email LIMIT 1");
     $stmt->execute([":email" => $email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -30,16 +36,15 @@ try {
         exit;
     }
 
-    // Vérifier le mot de passe
     if (!password_verify($password, $user["password"])) {
         echo json_encode(["success" => false, "error" => "Mot de passe incorrect"]);
         exit;
     }
 
-    // ✅ Connexion réussie → on retourne user avec id, username et email
+    // ✅ Connexion réussie
     echo json_encode([
         "success" => true,
-        "message" => "Connexion réussie 🚀",
+        "message" => "Connexion réussie",
         "user" => [
             "id" => $user["id"],
             "username" => $user["username"],

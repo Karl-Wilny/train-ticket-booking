@@ -9,7 +9,7 @@ $to   = isset($_GET['to'])   ? trim($_GET['to'])   : null;
 $date = isset($_GET['date']) ? trim($_GET['date']) : null;
 
 if (!$from || !$to || !$date) {
-    echo json_encode(["error" => "Paramètres manquants (from, to, date)"]);
+    echo json_encode([]);
     exit;
 }
 
@@ -21,15 +21,14 @@ try {
                s.price,
                t.train_name,
                t.train_number,
-               t.operator,
                so.name as origin_name,
                sd.name as destination_name
         FROM services s
         JOIN trains t ON s.train_id = t.id
         JOIN stations so ON s.origin_station_id = so.id
         JOIN stations sd ON s.destination_station_id = sd.id
-        WHERE LOWER(so.name) = LOWER(:from)
-          AND LOWER(sd.name) = LOWER(:to)
+        WHERE LOWER(so.name) LIKE CONCAT('%', LOWER(:from), '%')
+          AND LOWER(sd.name) LIKE CONCAT('%', LOWER(:to), '%')
           AND DATE(s.departure_time) = :date
         ORDER BY s.departure_time ASC
     ";
@@ -45,5 +44,5 @@ try {
 
     echo json_encode($services ?: []);
 } catch (Exception $e) {
-    echo json_encode(["error" => $e->getMessage()]);
+    echo json_encode([["error" => $e->getMessage()]]);
 }

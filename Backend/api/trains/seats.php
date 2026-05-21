@@ -36,20 +36,18 @@ try {
         exit;
     }
 
-    // Sièges + statut réservé
+    // Récupération des sièges liés à ce service
     $seatsQuery = $pdo->prepare("
-        SELECT seats.id, seats.seat_number,
+        SELECT s.id AS seat_id, s.seat_number,
                CASE 
                    WHEN r.id IS NOT NULL THEN 1 
                    ELSE 0 
                END AS booked
-        FROM seats
-        INNER JOIN wagons w ON seats.wagon_id = w.id
-        INNER JOIN trains t ON w.train_id = t.id
-        INNER JOIN services s ON s.train_id = t.id
+        FROM seats s
         LEFT JOIN reservations r 
-            ON r.seat_id = seats.id AND r.service_id = s.id
-        WHERE s.id = :serviceId
+            ON r.seat_id = s.id AND r.service_id = :serviceId
+        WHERE s.service_id = :serviceId
+        ORDER BY s.seat_number ASC
     ");
     $seatsQuery->execute([":serviceId" => $serviceId]);
     $seats = $seatsQuery->fetchAll(PDO::FETCH_ASSOC);
