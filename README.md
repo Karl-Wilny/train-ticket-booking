@@ -1,186 +1,132 @@
-🚆 Train Booking — Plateforme de réservation ferroviaire
+# 🚆 Train Ticket Booking — Plateforme de Réservation Ferroviaire
 
-Application web de réservation de billets de train construite en PHP (API), MySQL, HTML/CSS/JS et Node.js (Vite/React ou équivalent).
-Suivi de projet via Trello et diagramme de Gantt (méthodo Agile).
+> Application web fullstack de réservation de billets de train, développée en méthodologie Agile/Scrum.
+> Cycle complet : maquette UX → base de données → API REST → interface React → mise en production.
 
-⚙️ Prérequis
+![React](https://img.shields.io/badge/React-18-blue?logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-18+-green?logo=node.js)
+![PHP](https://img.shields.io/badge/PHP-8+-purple?logo=php)
+![MySQL](https://img.shields.io/badge/MySQL-8-orange?logo=mysql)
+![Status](https://img.shields.io/badge/Status-Terminé-brightgreen)
 
-MAMP / XAMPP (PHP 8+, MySQL)
+---
 
-Node.js ≥ 18 (pour le frontend)
+## 🎯 Contexte du projet
 
-Git (optionnel si distribution via ZIP)
+Ce projet a été développé dans le cadre d'un module académique à l'ECAM-EPMI, piloté en méthodologie **Agile/Scrum** avec suivi via **Jira** et planification **Gantt**.
 
-Navigateur moderne (Chrome / Edge)
+L'objectif : digitaliser le processus de réservation ferroviaire en remplaçant un processus manuel sujet aux erreurs et aux doublons de réservation par une application web moderne, sécurisée et scalable.
 
-Éditeur recommandé : VS Code
+---
 
-🗂️ Structure du projet (vue d’ensemble)
+## 🏗️ Architecture technique
+
+```
 train-ticket-booking/
-│
-├── Backend/
+├── Backend/                    # API REST en PHP
 │   ├── api/
-│   │   ├── auth/
-│   │   │   ├── login.php
-│   │   │   └── register.php
-│   │   ├── reservations/
-│   │   │   ├── create.php
-│   │   │   └── read.php
-│   │   ├── seats/
-│   │   │   └── availability.php
-│   │   ├── services/
-│   │   │   └── get_services.php
-│   │   ├── stations/
-│   │   │   ├── list.php
-│   │   │   └── read.php
-│   │   └── trains/
-│   │       ├── add_service.php
-│   │       ├── admin_services.php
-│   │       ├── all_reservations.php
-│   │       ├── book.php
-│   │       ├── cancel_reservation.php
-│   │       ├── delete_service.php
-│   │       ├── get_stations.php
-│   │       ├── get_trains.php
-│   │       ├── reservations.php
-│   │       ├── search.php
-│   │       └── seats.php
-│   ├── users/
-│   │   ├── login.php
-│   │   ├── register.php
-│   │   └── reservations.php
-│   ├── utils/
-│   │   ├── getAll.php
-│   │   ├── getServices.php
-│   │   ├── stations.php
-│   │   ├── mail_test.php (exemples)
-│   │   ├── sendMail.php (exemples)
-│   │   └── ticketPDF.php (génération PDF)
-│   ├── Config/
-│   │   ├── db.php
-│   │   └── test_db.php
-│   ├── lib/
-│   │   └── PHPMailer/ (vendor sans Composer)
-│   ├── mail_config.php
-│   └── test_mail.php
-│
-├── Frontend/          (ou /src selon ton arbo)
+│   │   ├── auth/               # Authentification (login, register)
+│   │   ├── trains/             # Gestion des trains et services
+│   │   ├── reservations/       # Gestion des réservations
+│   │   ├── seats/              # Disponibilité des sièges
+│   │   └── stations/           # Liste des gares
+│   ├── Config/                 # Connexion MySQL
+│   ├── lib/PHPMailer/          # Envoi d'emails (sans Composer)
+│   └── models/                 # Modèles de données
+├── Frontend/                   # Interface React (Vite)
 │   ├── src/
-│   │   ├── assets/         (images, icônes, styles)
-│   │   ├── components/     (composants UI)
-│   │   └── pages/          (Home.jsx, Login.jsx, …)
+│   │   ├── pages/              # Home, Login, Booking, Dashboard
+│   │   ├── components/         # Composants réutilisables
+│   │   └── assets/             # Images et styles
 │   ├── package.json
 │   └── vite.config.js
-│
-├── database/
-│   └── train_booking.sql
-│
+├── .gitignore
 └── README.md
+```
 
-📚 Description détaillée — dossiers & fichiers
-1) Backend/ — API PHP
+---
 
-Config/db.php
+## 🛠️ Stack technique
 
-Contient la connexion MySQL (host, dbname, username, password).
+| Couche | Technologie |
+|---|---|
+| **Frontend** | React.js 18, Vite, Tailwind CSS |
+| **Backend** | PHP 8+, API REST en architecture en couches |
+| **Base de données** | MySQL 8, schéma relationnel normalisé (MCD) |
+| **Authentification** | Sessions PHP, hash sécurisé des mots de passe |
+| **Emailing** | PHPMailer (génération et envoi de billets PDF) |
+| **Méthode projet** | Agile/Scrum, Jira, Gantt |
+| **Versioning** | Git/GitHub |
 
-À adapter selon l’environnement de chaque membre.
+---
 
-Config/test_db.php
+## ⚙️ Fonctionnalités principales
 
-Script simple pour tester la connexion à la base (echo OK/erreur).
+- **Recherche de trajets** — filtrage par gare de départ, gare d'arrivée et date
+- **Sélection de sièges** — visualisation de la disponibilité en temps réel
+- **Réservation sécurisée** — création de réservation avec intégrité référentielle garantie par le MCD
+- **Gestion des réservations** — consultation, annulation et historique par utilisateur
+- **Génération de billets PDF** — envoi automatique par email via PHPMailer
+- **Interface d'administration** — gestion des trains, services et réservations
 
-api/
+---
 
-auth/login.php : vérifie les identifiants (email/mot de passe) et renvoie un profil ou un token simple selon ton implémentation.
+## 🗃️ Modèle de données
 
-auth/register.php : création d’un compte (hash mot de passe).
+Le schéma relationnel normalisé garantit l'intégrité référentielle des transactions :
+- Un utilisateur ne peut pas réserver un siège déjà occupé
+- Toute annulation libère correctement la disponibilité
+- Les réservations sont tracées avec horodatage et statut
 
-reservations/create.php : crée une réservation (écrit dans reservations, reservation_groups, etc.).
+---
 
-reservations/read.php : récupère les réservations existantes (filtrage par user si nécessaire).
+## 🚀 Installation locale
 
-seats/availability.php : renvoie l’état des sièges pour un service donné.
+### Prérequis
+- XAMPP ou MAMP (PHP 8+, MySQL)
+- Node.js 18+
+- Git
 
-services/get_services.php : liste les services (trajets) en fonction des paramètres (from, to, date).
+### Backend
+```bash
+# Importer la base de données
+# Ouvrir phpMyAdmin → Importer le fichier train_booking.sql
 
-stations/list.php : liste des gares, pour alimenter les <select>.
+# Configurer la connexion
+# Éditer Backend/Config/db.php avec vos identifiants MySQL
+```
 
-stations/read.php : détails d’une gare.
-
-trains/*.php : fonctionnalités liées aux trains et services :
-
-get_trains.php : liste des trains.
-
-get_stations.php : gares liées à un train ou toutes.
-
-search.php : moteur de recherche (from/to/date).
-
-book.php : traitement réservation (peut déléguer à reservations/create.php).
-
-reservations.php : lecture des réservations pour ce module.
-
-seats.php : lecture/écriture sur les sièges.
-
-add_service.php, delete_service.php, admin_services.php : endpoints admin.
-
-users/
-
-Doublon fonctionnel d’api/auth si nécessaire (selon version).
-
-reservations.php : liste réservations d’un utilisateur.
-
-utils/
-
-ticketPDF.php : génération du billet (PDF) à partir d’une réservation.
-
-sendMail.php & mail_test.php : essai d’envoi mail (peuvent être remplacés par test_mail.php).
-
-getAll.php, getServices.php, stations.php : utilitaires de lecture.
-
-lib/PHPMailer/
-
-Librairie pour envoyer des emails sans Composer.
-
-mail_config.php
-
-2) Frontend/ (Vite/React)
-
-src/pages/Home.jsx
-
-Section Hero avec image train + overlay.
-
-Formulaire de recherche (from/to/date/time/seat).
-
-Catégories (cartes images).
-
-Services (cartes encadrées).
-
-Offres (cartes avec icônes main+pièce).
-
-Footer.
-
-src/assets/
-
-train-hero.jpg, train1.png, train2.png, train3.png, etc.
-
-src/components/
-
-Composants réutilisables (cards, inputs, badges, etc.) si présents.
-
-package.json
-
-Dépendances JS + scripts (npm run dev, build).
-
-vite.config.js
-
-Configuration Vite (ports, proxy si tu l’utilises).
-
-4) Etapes pour lancer Lancer le Frontend depuis le cmd
+### Frontend
+```bash
 cd Frontend
 npm install
 npm run dev
+# Application disponible sur http://localhost:5173
+```
 
+---
 
-Le site s’ouvre sur http://localhost:5173
- (port Vite par défaut)
+## 📐 Méthodologie Agile
+
+Le projet a été piloté en **Agile/Scrum** :
+- Backlog priorisé et sprints définis en début de projet
+- Livraison de fonctionnalités testables à chaque itération
+- Suivi via **Jira** et planification **Gantt**
+- Intégration des retours utilisateurs entre chaque sprint
+
+---
+
+## 👤 Auteur
+
+**Karl Wilny KOUMBA MOUANDA**
+Élève ingénieur 3ème année — ECAM-EPMI
+Spécialisation : Management des SI & Ingénierie Financière
+
+🔗 [Portfolio](https://karl-wilny.github.io/KOUMBA-MOUANDA.github.io/#)
+🔗 [Pipeline AML — Python & SQLite](https://github.com/Karl-Wilny/aml-pipeline-etl)
+
+---
+
+## 📌 Note
+
+Ce projet a été réalisé dans le cadre d'un module académique à l'ECAM-EPMI en collaboration avec une équipe de développement. Le code source est partagé à des fins de démonstration portfolio.
